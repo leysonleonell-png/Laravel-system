@@ -17,6 +17,7 @@ const controlStatements = [
     'try',
     'throw',
 ];
+
 const paddingAroundControl = [
     ...controlStatements.flatMap((stmt) => [
         { blankLine: 'always', prev: '*', next: stmt },
@@ -35,6 +36,7 @@ export default [
         languageOptions: {
             globals: {
                 ...globals.browser,
+                ...globals.node,
             },
         },
         rules: {
@@ -111,7 +113,7 @@ export default [
             'tailwind.config.js',
             'vite.config.ts',
             'resources/js/actions/**',
-            'resources/js/components/ui/*',
+            'resources/js/components/ui/**',
             'resources/js/routes/**',
             'resources/js/wayfinder/**',
         ],

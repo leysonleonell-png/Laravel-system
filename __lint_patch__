@@ -1,0 +1,12 @@
+        useEffect(() => {
+            if (!ready || enrolling || form.processing || autoTriggered.current) {
+                return;
+            }
+
+            autoTriggered.current = true;
+            const timer = window.setTimeout(() => {
+                capture();
+            }, 1200);
+
+            return () => window.clearTimeout(timer);
+        }, [ready, enrolling, form.processing, capture]);
