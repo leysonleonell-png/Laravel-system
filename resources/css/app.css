@@ -1,0 +1,493 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    /* Berry and blush shades drawn from the clinic logo. */
+    --color-brand-950: #32101d;
+    --color-brand-900: #4b172b;
+    --color-brand-800: #7e2544;
+    --color-brand-700: #b73564;
+    --color-brand-600: #c65177;
+    --color-brand-500: #cf6c8d;
+    --color-brand-400: #db91a7;
+    --color-brand-300: #e6b3c2;
+    --color-brand-200: #efced8;
+    --color-brand-100: #f7e4eb;
+    --color-brand-50: #fcf4f7;
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-success: var(--success);
+    --color-success-soft: var(--success-soft);
+    --color-warning: var(--warning);
+    --color-warning-soft: var(--warning-soft);
+    --color-info: var(--info);
+    --color-info-soft: var(--info-soft);
+    --color-danger: var(--danger);
+    --color-danger-soft: var(--danger-soft);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+    --success: #35644a;
+    --success-soft: #edf4ed;
+    --warning: #92400e;
+    --warning-soft: #fffbeb;
+    --info: #b73564;
+    --info-soft: #fcf4f7;
+    --danger: #991b1b;
+    --danger-soft: #fef2f2;
+    --background: #f6f4f5;
+    --foreground: #302b31;
+    --card: #ffffff;
+    --card-foreground: #382d32;
+    --popover: #ffffff;
+    --popover-foreground: #382d32;
+    --primary: #b73564;
+    --primary-foreground: #ffffff;
+    --secondary: #f5edf0;
+    --secondary-foreground: #513a44;
+    --muted: #f3edef;
+    --muted-foreground: #76666e;
+    --accent: #f7e4eb;
+    --accent-foreground: #4b172b;
+    --destructive: oklch(0.62 0.18 24);
+    --destructive-foreground: oklch(0.96 0.01 24);
+    --border: #e9e3e7;
+    --input: #dfd1d7;
+    --ring: #b73564;
+    --chart-1: var(--primary);
+    --chart-2: #c65177;
+    --chart-3: #d67f9b;
+    --chart-4: #e3a9ba;
+    --chart-5: #efced8;
+    --radius: 0.75rem;
+    --sidebar: #4b172b;
+    --sidebar-foreground: #fff7fa;
+    --sidebar-primary: #7e2544;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #642039;
+    --sidebar-accent-foreground: #fff7fa;
+    --sidebar-border: #69364b;
+    --sidebar-ring: #efced8;
+}
+
+.dark {
+    --success: #86efac;
+    --success-soft: #18291f;
+    --warning: #fcd34d;
+    --warning-soft: #302414;
+    --info: #e7a2b6;
+    --info-soft: #351b27;
+    --danger: #fca5a5;
+    --danger-soft: #351b25;
+    --background: #1c171a;
+    --foreground: #f0e9ec;
+    --card: #271e23;
+    --card-foreground: #f0e9ec;
+    --popover: #271e23;
+    --popover-foreground: #f0e9ec;
+    --primary: #e7a2b6;
+    --primary-foreground: #32101d;
+    --secondary: #362a30;
+    --secondary-foreground: #eadde2;
+    --muted: #362a30;
+    --muted-foreground: #c1afb7;
+    --accent: #432b36;
+    --accent-foreground: #f0e0e6;
+    --destructive: oklch(0.62 0.18 24);
+    --destructive-foreground: oklch(0.96 0.01 24);
+    --border: #49363e;
+    --input: #5a414b;
+    --ring: #e7a2b6;
+    --chart-1: var(--primary);
+    --chart-2: #cf6c8d;
+    --chart-3: #b95777;
+    --chart-4: #91435f;
+    --chart-5: #693047;
+    --sidebar: #231a1e;
+    --sidebar-foreground: #f0e9ec;
+    --sidebar-primary: #e7a2b6;
+    --sidebar-primary-foreground: #32101d;
+    --sidebar-accent: #362a30;
+    --sidebar-accent-foreground: #f0e9ec;
+    --sidebar-border: #49363e;
+    --sidebar-ring: #e7a2b6;
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+}
+
+.sidebar-scrollbar {
+    scrollbar-color: rgb(183 53 100 / 0.25) transparent;
+    scrollbar-width: thin;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: rgb(183 53 100 / 0.25);
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgb(183 53 100 / 0.4);
+}
+
+/*
+ * Clinic brand interactive states for the auth pages.
+ */
+.auth-blue-ring
+    :is(
+        input,
+        select,
+        button,
+        [role='checkbox'],
+        [role='combobox']
+    ):focus-visible {
+    border-color: var(--color-brand-700);
+    --tw-ring-color: color-mix(
+        in oklab,
+        var(--color-brand-700) 35%,
+        transparent
+    );
+}
+
+.auth-blue-ring input::selection {
+    background-color: var(--color-brand-100);
+}
+
+.auth-blue-ring button[data-state='checked'] {
+    background-color: var(--color-brand-700);
+    border-color: var(--color-brand-700);
+    color: #fff;
+}
+
+@keyframes hero-zoom {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes slide-down {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-slide-down {
+    animation: slide-down 0.3s ease-out;
+}
+
+@keyframes preloader-slide {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(300%);
+    }
+}
+
+.animate-preloader-slide {
+    animation: preloader-slide 1s ease-in-out infinite;
+}
+
+@keyframes loader-breathe {
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-4px) scale(1.025);
+    }
+}
+
+.animate-loader-breathe {
+    animation: loader-breathe 2.4s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+    animation: loader-orbit 12s linear infinite;
+}
+
+@keyframes face-scan {
+    0%,
+    100% {
+        top: 18%;
+        opacity: 0.3;
+    }
+    50% {
+        top: 78%;
+        opacity: 1;
+    }
+}
+
+.animate-face-scan {
+    animation: face-scan 2.8s ease-in-out infinite;
+}
+
+@keyframes loader-orbit {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes rocket-hover {
+    0%,
+    100% {
+        transform: translateY(3px);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes rocket-flame {
+    0%,
+    100% {
+        transform: scaleY(0.8);
+        opacity: 0.7;
+    }
+    50% {
+        transform: scaleY(1.15);
+        opacity: 1;
+    }
+}
+
+.animate-rocket-hover {
+    animation: rocket-hover 2s ease-in-out infinite;
+}
+
+.animate-rocket-flame {
+    animation: rocket-flame 0.8s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-up {
+    animation: fade-up 0.7s ease-out both;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.animate-marquee {
+    animation: marquee 32s linear infinite;
+}
+
+.marquee-mask:hover .animate-marquee,
+.marquee-mask:focus-within .animate-marquee {
+    animation-play-state: paused;
+}
+
+.marquee-mask {
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 8%,
+        black 92%,
+        transparent
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-marquee,
+    .animate-slide-down,
+    .animate-fade-up,
+    .animate-preloader-slide,
+    .animate-loader-breathe,
+    .animate-spin-slow,
+    .animate-face-scan {
+        animation: none;
+    }
+}
+
+@layer base {
+    ::selection {
+        background-color: color-mix(in oklab, var(--primary) 22%, transparent);
+    }
+
+    :focus-visible {
+        outline: 2px solid color-mix(in oklab, var(--primary) 65%, transparent);
+        outline-offset: 2px;
+        border-radius: 4px;
+    }
+}
+
+@layer utilities {
+    .table-scroll {
+        scrollbar-gutter: stable;
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-border) transparent;
+    }
+
+    .table-scroll::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    .table-scroll::-webkit-scrollbar-thumb {
+        background-color: var(--color-border);
+        border-radius: 999px;
+    }
+
+    /*
+     * Shared professional rhythm: one constrained page shell and one
+     * restrained card lift used across dashboard + CRUD pages.
+     */
+    .page-shell {
+        margin-inline: auto;
+        width: 100%;
+        max-width: 90rem;
+    }
+
+    .card-lift {
+        transition:
+            transform 200ms ease,
+            box-shadow 200ms ease;
+    }
+
+    .card-lift:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 40px -20px rgba(15, 42, 82, 0.35);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-lift:hover {
+        transform: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@layer components {
+    .page-shell table {
+        width: 100%;
+        font-size: 0.875rem;
+    }
+
+    .page-shell thead {
+        background: color-mix(in oklab, var(--muted) 60%, var(--card));
+    }
+
+    .page-shell th {
+        padding-block: 0.875rem;
+        font-weight: 600;
+        color: var(--muted-foreground);
+        white-space: nowrap;
+        font-size: 0.75rem;
+        letter-spacing: 0.02em;
+    }
+
+    .page-shell tbody tr {
+        border-bottom: 1px solid var(--border);
+        transition: background-color 150ms ease;
+    }
+
+    .page-shell tbody tr:hover {
+        background: color-mix(in oklab, var(--accent) 35%, transparent);
+    }
+
+    .page-shell td {
+        padding-block: 0.875rem;
+    }
+}
